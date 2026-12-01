@@ -22,19 +22,19 @@ In this assignment, I created a DynamoDB table to store student registration dat
    - This sets the provisioning to On-Demand capacity mode.
      > Why On-Demand?
      >
-     > On-Dmenad scales the amount of capacity our DynamoDB requires based of how mant requests it is recieving. It helps reduce costs as we are only paying for what we need and when we need it, as opposed to provisional which takes up costs even when there are minimal to no requests. 
+     > On-Demnad scales the amount of capacity our DynamoDB requires based of how many requests it is receiving. It helps reduce costs as we are only paying for what we need and when we need it, as opposed to provisioned capacity which takes up costs even when there are minimal to no requests. 
    - Create the table 
 <img width="1915" height="767" alt="Screenshot 2026-11-28 110953" src="https://github.com/user-attachments/assets/731cf6c4-1882-4431-90f9-788438a3c993" />
 
 
 ## Lambda 
 
-   - Navigate to Lambda on the AWS console and create a lambda event function
+   - Navigate to Lambda on the AWS console and create a lambda function
    - Select *Author from Scratch*
-   - Give your even fnction a name
+   - Give your even function a name
    - Use *AWS-Managed Runtimes* as the runtime source. This determines the environment where our code will run and be executed. AWS will do this for us
-   - For thr *Runtime*, I selected *Python3.15* which means Lambda will use this version of python to execute the Lambda code 
-   - By default, Lambda will create a execution role with the basic CloudWatch logging permissions. This is an IAM role AWS creates to give our Lambda permissions to store and write our logs in CloudWatch.
+   - For the *Runtime*, I selected *Python3.15* which means Lambda will use this version of python to execute the Lambda code 
+   - By default, Lambda will create an execution role with the basic CloudWatch logging permissions. This is an IAM role AWS creates to give our Lambda permissions to store and write our logs in CloudWatch.
    <img width="1907" height="855" alt="Screenshot 2026-11-28 111645" src="https://github.com/user-attachments/assets/e949e6d7-fe82-4e3e-80dc-cbd2355ea9ad" />
 
    - We will configure this role later to add additional permissions that enable our Lambda to write and store information inside our DynamoDB 
@@ -48,7 +48,7 @@ In this assignment, I created a DynamoDB table to store student registration dat
         
             >    **Python Code**
             >
-            >    - It is responsible for recieving the data submitted through the API
+            >    - It is responsible for receiving the data submitted through the API
             >      
             >    - It generated a UUID for each registration
             >      
@@ -64,29 +64,29 @@ In this assignment, I created a DynamoDB table to store student registration dat
 ## Configuring IAM permissions
 
    - We open our Lambda function we created
-   - Navigate to the configurations sections
+   - Navigate to the configuration section
    - Select permissions
    - Select your role name and it will direct you to the roles tab where you can configure your permissions
      <img width="1582" height="455" alt="image" src="https://github.com/user-attachments/assets/fa6ecefc-cd3d-4835-bb41-25a92a5ecc17" />
 
-        - Now at the roles tab you select Add Permissions then Create In-line Policy
+        - Now at the roles tab you select Add Permissions then Create In line Policy
         - Select DynamoDB as the service
-        - Set the actions to allow which means the following actions we select wil allow us to access them and not deny us permission
-        - From the actions, select *pulitem*. This will be under the write section
+        - Set the actions to allow which means the following actions we select will allow us to access them and not deny us permission
+        - From the actions, select *putitem*. This will be under the write section
         - Then under *Resources*, select *Specific*
      <img width="1610" height="773" alt="Screenshot 2026-11-28 113655" src="https://github.com/user-attachments/assets/18f75d0b-7107-4e60-a807-e4dc571a88f0" />
 
-        - Click *Add ARN* which will allow you to specifically restrict the Lambda access to only write to our DynamoDB table we created for this task - Following least policy of privallege
+        - Click *Add ARN* which will allow you to specifically restrict the Lambda access to only write to our DynamoDB table we created for this task - Following principle of least privilege
           
             >    - Creating the ARN
             >
             >    - *resource in* - Select *This Account*
             > 
-            >    - Enter you region, in my case it was eu-west-2
+            >    - Enter your region, in my case it was eu-west-2
             > 
             >    - Enter the name of our DynamoDB table
             > 
-            >    - The select *Add ARN*
+            >    - Then select *Add ARN*
           <img width="763" height="377" alt="Screenshot 2026-11-28 114204" src="https://github.com/user-attachments/assets/0db95dbe-76d0-442a-91e8-6f24cc36e33f" />
 
    - Then once the ARN is created, click *Next*
@@ -112,10 +112,10 @@ In this assignment, I created a DynamoDB table to store student registration dat
    - For API details, select *new API* to create a new one
    - Give it a name
    - Set the *Endpoint Type* to *Regional* 
-   - For security policy, I chose *TLS 1.3* to ensure secure and encrypted communication between the client and API Gateway.
+   - For security policy, I chose *TLS 1.3* to ensure secure and encrypted communication between the client and API gateway.
 <img width="1516" height="783" alt="Screenshot 2026-11-28 132831" src="https://github.com/user-attachments/assets/32e2f9a5-84f9-4ffe-859e-b568f9b39e0d" />
 
-   - Once the API gateway is created, navigate to *Resrouces*
+   - Once the API gateway is created, navigate to *Resources*
    - Click *Create resource*.
    - Set the resource name to *submit*.
    - Leave *Proxy resource* disabled as we only require a specific `/submit` endpoint.
@@ -147,7 +147,7 @@ In this assignment, I created a DynamoDB table to store student registration dat
 ## Testing the URL 
 
    - Open Postman
-   - Create a new http request
+   - Create a new HTTP request
    - Set the request to POST
    - Paste the Invoke URL in
    - Then in the body, change the format to JSON
@@ -164,11 +164,11 @@ In this assignment, I created a DynamoDB table to store student registration dat
    - Navigate to DynamoDB on the console
    - Go to *Explore Items*
    - Select the table we created in DynamoDB
-   - Verfiy that the submitted data has been stored - It can be seen
-   - Verfiy the information contains the generated ID, Payload and Timestamp
+   - Verify that the submitted data has been stored - It can be seen
+   - Verify the information contains the generated ID, Payload and Timestamp
 <img width="1482" height="482" alt="Screenshot 2026-11-28 204617" src="https://github.com/user-attachments/assets/7663d280-0fd6-4a81-992e-71cea1809d29" />
 
-## Verifying Cloudwatch 
+## Verifying CloudWatch 
    - Navigate to CloudWatch on AWS
    - Under *Logs*, select *Log Management*
    - Select your Log Group. Mine was */aws/lambda/Assignment4*
