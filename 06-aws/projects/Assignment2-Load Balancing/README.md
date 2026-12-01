@@ -2,7 +2,7 @@
 
 ## Deploying two EC2 Instances behind an Application Load Balancer
 
-I will deploy 2 EC2 instances behind an ALB, with the ALB acting as a proxy, handling incoming traffic and directing it to one of the instances, whilst perfoming regular health checks on them.
+I will deploy 2 EC2 instances behind an ALB, with the ALB acting as a proxy, handling incoming traffic and directing it to one of the instances, whilst performing regular health checks on them.
 
 ## Launching the EC2 Instances
 
@@ -17,24 +17,24 @@ Amazon Elastic Compute Cloud (EC2) is an AWS service that provides virtual serve
    - *Key Pair* - I used my key pair I already made
      **Edit Network Setting**
    - *Select VPC* - I selected the one I used from Assignment 1
-   - *Subnet* - I selected a public subnet as I will create the two Instances in different subnets whislt being in the same VPC
+   - *Subnet* - I selected a public subnet as I will create the two Instances in different subnets whilst being in the same VPC
    - *Auto-Assign Public IP* - I kept it as enable. This was because I wanted AWS to assign an IP from their pool
-   - *Security Group* - I created a new seurity group and gave it inbound rules *http access on port 80* and set the source type to *anywhere* so anyone can access it
+   - *Security Group* - I created a new security group and gave it inbound rules *HTTP access on port 80* and set the source type to *anywhere* so anyone can access it
      **User data**
-     **what is User Data?**
+     **What is User Data?**
      User Data is a script that can be provided when launching an EC2 instance to automatically run commands during its initial startup. It can be used to install software, configure services and set up applications without having to do everything manually.
      
    - I created User data for this EC2 Instance so the webpage launches as I launch the instance, allowing me to test that the 2 Instances are working
-   - I first ran a update command to get the latest updates and packages
-   - I then installed the webpage Nginx
+   - I first ran an update command to get the latest updates and packages
+   - I then installed the Nginx web server
    - To follow the installation, I included the start and enable commands to run Nginx
-   - *Echo* - I used an echo to configure the message I want displayed when the webpage is visited. I included a number to differntiate it from the other Instance so we can see the ALB working effectively.
+   - *Echo* - I used an echo to configure the message I want displayed when the webpage is visited. I included a number to differentiate it from the other Instance so we can see the ALB working effectively.
    - *Launch Instance* - I then created the EC2 Instance
 **Second EC2 Instance**
    - I then repeated the process for my 2nd Instance however, I wanted it in a different availability zone
    - I created a new subnet in a new AZ
    - I then selected the new subnet for my Instance to be created in
-   - I then changed the echo return of the Instance to seperate it from the first one
+   - I then changed the echo return of the Instance to separate it from the first one
    - I then launched it
 <img width="1591" height="791" alt="image" src="https://github.com/user-attachments/assets/17c87b3e-0d0c-4ef1-9ca0-58eb2e1fd117" />
 
@@ -45,7 +45,7 @@ A Target Group is a collection of resources, such as EC2 instances, that receive
 
    - I navigated to target groups and created a new target group
    - *Target Type* - I chose *Instances* as I am using EC2 Instances
-   - *target Group Nmae* - To reference and name my target group
+   - *Target Group Name* - To reference and name my target group
 
    - I set the Protocol to http and the port to 80 because my EC2 instances are running Nginx web servers that listen for HTTP requests
    - *IPv4 Address Type* - I'm using IPv4
@@ -59,7 +59,7 @@ A Target Group is a collection of resources, such as EC2 instances, that receive
 
    - I then select next
    - I then registered my two EC2 Instances by selecting, with the target group 
-   - I then save and create my target group
+   - I then saved and created my target group
 <img width="1365" height="765" alt="Screenshot 2026-11-20 201359" src="https://github.com/user-attachments/assets/eb1075ef-6ef3-419b-ace4-d23eb571405d" />
 
 
@@ -73,14 +73,14 @@ Health Checks are used by the load balancer to determine whether an EC2 instance
 Elastic Load Balancing (ELB) is an AWS service that automatically distributes incoming traffic across multiple targets, such as EC2 instances. Instead of users connecting directly to individual EC2 instances, they connect to the load balancer, which forwards their requests to healthy instances.
 
    - Navigate to *Load Balancing* on AWS and create a new load balancer
-   - First you select your load balancer. I chose application load balancer as it operates at layer 7 of the OSI model and helps route http and https traffic, thus it fits my needs
-   - *Networking Load Balancer (NLB) is the closely followed alternative, focousing on handling TCP/UDP traffic, operating at layer 4 of the OSI model.
+   - First you select your load balancer. I chose application load balancer as it operates at layer 7 of the OSI model and helps route HTTP and HTTPS traffic, thus it fits my needs
+   - *Networking Load Balancer (NLB) is the closely followed alternative, focusing on handling TCP/UDP traffic, operating at layer 4 of the OSI model.
 <img width="1067" height="743" alt="Screenshot 2026-11-22 153949" src="https://github.com/user-attachments/assets/9a466bff-5dce-424b-866c-8f0470d0a945" />
 
 
    - Once ALB was selected, I gave the load balancer a name
    - *Scheme* - I set it to internet facing, accepting request from users on internet
-   - *Load Balancer IP Address Type* - I used IPv4 as I want working with IPv6 for this task
+   - *Load Balancer IP Address Type* - I used IPv4 as I wasn't working with IPv6 for this task
 
 <img width="1732" height="623" alt="Screenshot 2026-11-22 152856" src="https://github.com/user-attachments/assets/e17c083c-08ce-4307-9dac-1a77d2af4e46" />
 
