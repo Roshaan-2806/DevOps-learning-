@@ -41,6 +41,8 @@ override.tf.json
 .terraformrc
 terraform.rc
 *.backup
+terraform.tfvars
+
 
 # AWS
 .aws/

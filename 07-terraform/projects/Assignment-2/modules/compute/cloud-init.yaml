@@ -1,0 +1,21 @@
+#cloud-config 
+package_upgrade: true
+packages:
+- nginx 
+write_files:
+- path: /var/www/html/index.html 
+  content:  |
+      <html>
+      <body>
+         <h1> Hello and welcome to Roshaan's nginx webpage </h1>
+         <p> Created using terraform and implementing Infrastructure As Code (IaC) </p> 
+      </body>
+      </html>
+  defer: true 
+  
+runcmd: 
+  - systemctl start nginx
+  - systemctl emable nginx
+
+
+
