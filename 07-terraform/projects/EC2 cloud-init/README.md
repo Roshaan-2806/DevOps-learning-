@@ -151,9 +151,57 @@ After separating my infrastructure into two child modules, the compute module co
    - This is key because cloud-init requires internet access during the instances first boot to download and install Nginx
    - Thus, without the correct routing and security rules in place, the installation could fail
 
+## Cloud-init yaml file 
 
+This yaml file is the user data which runs on the first launch of the instance. We use this to configure instructions and the setup we want for our instance on its launch. I used yaml this time to write the script instead of bash as it provides a more structured way of configuring our EC2 instance. As we are isntalling packages, configuring files, yaml is easier to maintain as opposed to a long bash script. 
 
+   - I created a cloud-config yaml file inside my compute child module
+   - I then upgraded the system packages by setting `package_upgrade: true`
+   - I used `packages` to specify nginx as the package to install.
+   - `defer: true` delays writing the HTML file until after the package installation
+   - I used `write_files` to create a file at `/var/www/html/index.html` and used content to define the HTML for my custom webpage
+   - Following that I set a contents to create a nginx webpage
+   - I displayed the contents of our webpage using a html 
+   - I used `runcmd` to execute `systemctl start nginx` to start nginx and `systemctl enable nginx` to ensure it starts automatically on future boots
 
+## Passing cloud-init into the EC2 instance using `file()`
+
+Terraform does not automatically read yaml files as part of its configuration, even if they are in the same directory. I kept my cloud-init configuration in a separate file for better organisation and maintainability. I used the file() function instead of templatefile() because my yaml file does not use any terraform variables
+
+   - Within the EC2 resource block in my compute module, I included:
+        - `user_data = file("${path.module}/cloud-init.yaml")`
+   - `path.module` references the directory of my compute module, where the yaml file is located.
+   - The file() function reads the contents of the yaml file.
+   - The user_data argument passes these contents to the EC2 instance.
+   - Cloud-init then processes these instructions on the instance's first boot, automatically installing and configuring nginx without any manual intervention
+
+## Deployment 
+
+We typically use 5 terraform commands during the proccess of deployment;
+
+   - `terraform fmt -recursive`
+
+        - terraform fmt automatically formats our Terraform code with the correct spacing where necessary.
+        - -recursive is used to format the Terraform files within our subdirectories, including our child modules.
+
+   - `terraform init`
+
+        - This initialises the backend and installs the required providers and modules.
+
+   - `terraform validate`
+
+        - Validates our code by checking its syntax and internal consistency.
+        - It will point out any configuration errors and tell us where the issues are, what they are and which lines they are on. This is very useful for identifying issues before applying.
+
+   - `terraform plan`
+
+        - This is key before running apply, as it gives us a final preview of the changes we are about to apply.
+        - It shows what is going to be created, what will be changed and what will be destroyed.
+
+   - `terraform apply`
+
+        - This is where we apply our changes and create, update or destroy resources according to the approved plan.
+        - This is also where the outputs defined in our root module will be displayed once the deployment is complete.
 
 
 
