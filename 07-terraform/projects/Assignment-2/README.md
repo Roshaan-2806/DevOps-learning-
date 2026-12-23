@@ -3,9 +3,9 @@
 
 ## Configuring the provider 
 
-Before creating any AWS resources, I needed to configure the AWS provider. This allows Terraform to communicate with AWS through its APIs and manage the infrastructure defined in my configuration
+Before creating any aws resources, I needed to configure the aws provider. This allows Terraform to communicate with aws through its APIs and manage the infrastructure defined in my configuration
 
-   - I configured the provider to be AWS so terraform can communicate with AWS resources
+   - I configured the provider to be aws so terraform can communicate with aws resources
    - I set the region to London - eu-west-2
    - This was created in main.tf - the root module.
    - I will create all the resources in this file before modularising it later into child modules
@@ -13,22 +13,22 @@ Before creating any AWS resources, I needed to configure the AWS provider. This 
 
 ## Creating the EC2 instance
 
-An EC2 instance is a virtual server hosted in AWS. For this project, I used an EC2 instance to host my ngix web server, which would be automatically installed and configured using cloud-init on its first boot.
+An EC2 instance is a virtual server hosted in aws. For this project, I used an EC2 instance to host my nginx web server, which would be automatically installed and configured using cloud-init on its first boot.
 
    - In the main.tf file in the root
    - I created a EC2 resource block
-   - I created input variables and use them for the;
+   - I created input variables and used them for the;
       - AMI
       - Instance type
       - Subnet id
       - Security group ID
-   - I enabled associate_public_ip_address to assign a public IP address to the instance.
-   - I then gave a name tag for our EC2 to be identified through the AWS console
+   - I enabled `associate_public_ip_address` to assign a public IP address to the instance.
+   - I then gave a name tag for our EC2 to be identified through the aws console
 <img width="797" height="452" alt="Screenshot 2026-12-23 164645" src="https://github.com/user-attachments/assets/917d9495-05a7-437c-a269-4958f2e41b93" />
 
 ## Creating a vpc
 
-A VPC (Virtual Private Cloud) is an isolated virtual network within AWS where we can deploy our resources. For this project, I created my own VPC using terraform instead of using the default VPC, giving me greater control over the network configuration, IP address ranges and routing.
+A VPC (Virtual Private Cloud) is an isolated virtual network within aws where we can deploy our resources. For this project, I created my own vpc using terraform instead of using the default vpc, giving me greater control over the network configuration, IP address ranges and routing.
 
    - I created a vpc resource block
    - I gave it a name for terraform to identiy it internally - *Assignment2-VPC*
@@ -40,7 +40,7 @@ A VPC (Virtual Private Cloud) is an isolated virtual network within AWS where we
 
 ## Creating a custom Subnet 
 
-A subnet is a smaller network within our VPC. For this project, I created a custom subnet within the VPC to provide a network for my EC2 instance. I later configured the routing to make this a public subnet, allowing my web server to be accessed over the internet
+A subnet is a smaller network within our vpc. For this project, I created a custom subnet within the vpc to provide a network for my EC2 instance. I later configured the routing to make this a public subnet, allowing my web server to be accessed over the internet
 
    - This creates a custom subnet for us
    - We place the subnet inside our vpc - we referrencing it with the vpc_id line
@@ -51,7 +51,7 @@ A subnet is a smaller network within our VPC. For this project, I created a cust
 
 ## Creating a custom Internet Gateway (IGW)
 
-An internet gateway allows communication between resources within our VPC and the internet. For this project, I attached an internet gateway to my custom vpc so my EC2 instance could download the required packages and allow users to access the web server. 
+An internet gateway allows communication between resources within our vpc and the internet. For this project, I attached an internet gateway to my custom vpc so my EC2 instance could download the required packages and allow users to access the web server. 
 
    - We create the resource block and assign it a name for terraform to recognise it
    - We then attach it to our custom vpc using `vpc_id = aws_vpc.Assignment2-VPC.id`
@@ -77,7 +77,7 @@ A security group acts as a virtual firewall, controlling the inbound and outboun
 
    - I creating a resource block for the security group and connected it to the VPC
    - I then created a Egress and Ingress rules
-   - The egress rules were set at `"-1"` to allow all outbound traffic. This is beneficial for our user_data script, as our isntance will need to access the web to install dependencies for Nginx
+   - The egress rules were set at `"-1"` to allow all outbound traffic. This is beneficial for our user_data script, as our isntance will need to access the web to install dependencies for nginx
    - I then created ingress rules for HTTP traffic on port 80
    - Both the ingress and egress resource blocks were referrenced to the security group resource block using `security_group_id = aws_security_group.A2-SG.id` and this security group was then connected to the custom vpc through ` vpc_id      = aws_vpc.Assignment2-VPC.id`
 <img width="1012" height="642" alt="Screenshot 2026-12-23 170027" src="https://github.com/user-attachments/assets/c2b1d665-66ca-4ac4-97cd-ee9794cec105" />
@@ -106,7 +106,7 @@ I created a separate variables.tf file to define my input variables. This makes 
 
  **Output Variables**
 
-Outputs allow us to retrieve and display useful information about our infrastructure after running terraform apply. The instance ID and public IP address are retrieved once the EC2 instance has been created 
+Outputs allow us to retrieve and display useful information about our infrastructure after running `terraform apply`. The instance ID and public IP address are retrieved once the EC2 instance has been created 
 
    - I created a separate outputs.tf file.
    - I defined output blocks for the instance ID and public IP address.
@@ -116,7 +116,7 @@ Outputs allow us to retrieve and display useful information about our infrastruc
 
 ## Modularising my terraform configuration 
 
-Modules are useful to allow us to separate our terraform configuration into smaller, reusable components. The root module acts as the main entry point for the project, where I configured the AWS provider, defined input variables and called the child modules.
+Modules are useful to allow us to separate our terraform configuration into smaller, reusable components. The root module acts as the main entry point for the project, where I configured the aws provider, defined input variables and called the child modules.
 
 **What are child modules?**
 
