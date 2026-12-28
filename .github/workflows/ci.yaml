@@ -1,0 +1,12 @@
+name: First CI pipeline 
+on: [push]
+
+jobs: 
+  build:
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: checkout repo 
+        uses: actions/checkout@v3
+
+      - name: print message 
+        run: echo "hello to my successfull pipeline"
