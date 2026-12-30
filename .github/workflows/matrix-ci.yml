@@ -1,6 +1,6 @@
 name: matrix-health_chekk pipeline
 
-on: [push]
+on: workflow_dispatch
 
 
 

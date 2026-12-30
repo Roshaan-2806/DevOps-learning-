@@ -1,0 +1,15 @@
+name: custom action 
+
+description: Say hello to someone 
+
+inputs:
+  who-we-greet:
+    description: Who we greet
+    required: true
+    default: Hello 
+
+runs: 
+  using: node20
+  main: dist/index.js 
+
+

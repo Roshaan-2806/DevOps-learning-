@@ -93,6 +93,7 @@ coverage.xml
 # CI/CD
 build/
 dist/
+!/08-cicd/custom-action/dist/
 *.class
 *.war
 *.jar
