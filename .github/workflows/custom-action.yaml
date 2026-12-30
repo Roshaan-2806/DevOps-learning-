@@ -1,0 +1,16 @@
+name: Roshaans's custom-action pipeline 
+
+on: [push]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest 
+        steps: 
+             - name: checkout 
+               uses: actions/checkout@v5
+
+             - name: custom checkout
+               uses: ./08-cicd/custom-action
+               with: 
+                who-we-greet: "Hi Roshaan"
+
