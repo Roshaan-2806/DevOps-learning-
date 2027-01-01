@@ -1,0 +1,21 @@
+name: terraform pipeline 
+
+on: [push]
+
+jobs:
+    build: 
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout 
+              uses: actions/checkout@v5
+
+            - name: installing terraform 
+              uses: hashicorp/setup-terraform@v4
+
+
+            - name: running a terraform fmt to check for any incorrect formatting of our code
+              run: |
+                cd 08-cicd/projects/assignment2
+                terraform fmt -check
+
+
