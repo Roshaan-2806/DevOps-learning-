@@ -15,7 +15,7 @@ provider "aws" {
 
 resource "aws_instance" "test-cicd" {
   ami           = "ami-03f346d3702ddd017"
-  instance_type =    "t2.micro"
+  instance_type = "t2.micro"
 
   tags = {
     Name = "Cicd module instance"
